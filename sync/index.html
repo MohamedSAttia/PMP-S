@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>باقة PMP المتزامنة | PMP Synchronized Track — منصة السعيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1F3C;--navy2:#10284A;--ink:#1E293B;--grey:#5B6778;--line:#E3E8EF;--bg:#F5F7FB;--gold:#C9A13B;--gold2:#F2C14E;--blue:#2F54B5;--teal:#0E8C8B;--grn:#2E8B57;--org:#E89A0C;--red:#E0562D;--pur:#6C4AB6}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-user-select:none;user-select:none}
+a{color:inherit}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 22px 70px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.18),transparent 70%)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.bar .sp{flex:1}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#fff;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.gold{background:var(--gold2);color:var(--navy)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}.btn.grn{background:var(--grn);color:#fff}.btn.line{background:#fff;border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{max-width:1180px;margin:22px auto 0;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero h1{margin:0;font-size:30px;line-height:1.35}.hero h1 small{display:block;font-size:15px;color:#C9D7E8;font-weight:500}
+.hero p{color:#DCE6F2;max-width:640px;line-height:1.8;margin:10px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:13px}
+.ring{margin-inline-start:auto;text-align:center}
+.ring svg{width:150px;height:150px}.ring .lbl{font-size:13px;color:#C9D7E8}
+.wrap{max-width:1180px;margin:-48px auto 40px;padding:0 16px;position:relative;z-index:2}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.day{background:#fff;border-radius:14px;padding:12px;border:2px solid transparent;cursor:pointer;box-shadow:0 4px 14px rgba(16,40,74,.08);transition:.15s;position:relative}
+.day:hover{transform:translateY(-2px)}.day.sel{border-color:var(--gold)}
+.day.lock{opacity:.6;cursor:not-allowed}
+.day .n{font-size:12px;color:var(--grey)}.day .t{font-weight:700;font-size:14px;margin:3px 0;min-height:38px;line-height:1.35}
+.day .d{font-size:12px;color:var(--grey)}.day .st{position:absolute;top:10px;inset-inline-end:10px;font-size:16px}
+.day .pg{height:5px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.day .pg i{display:block;height:100%;background:var(--grn)}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(16,40,74,.06);margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}.card h3 small{font-size:12px;color:var(--grey);font-weight:500}
+.sub{color:var(--grey);font-size:13px;margin-bottom:12px}
+.live{background:linear-gradient(135deg,#132f57,#0A1F3C);color:#fff}.live .sub{color:#C9D7E8}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--gold2)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.item:hover{border-color:var(--blue)}.item .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#EEF2FB;flex:none}
+.item .tx{flex:1;min-width:0}.item .tx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .tx span{font-size:12px;color:var(--grey)}
+.item .pc{font-size:12px;font-weight:700;color:var(--grey)}.item.done{border-color:#BFE3CF;background:#F3FBF6}.item.done .pc{color:var(--grn)}
+.vid{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin-bottom:10px}.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--grey);font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.k{background:var(--bg);border-radius:12px;padding:10px}.k b{display:block;font-size:20px}.k span{font-size:12px;color:var(--grey)}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.steps li:last-child{border:0}
+.ok{color:var(--grn)}.no{color:#B0B8C4}
+.weak{display:flex;flex-direction:column;gap:6px;margin-top:8px}.wk{display:flex;justify-content:space-between;gap:8px;background:#FFF4EF;border-radius:10px;padding:7px 10px;font-size:13px}.wk b{color:var(--red)}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#EEF2FB;color:var(--blue);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{padding:8px;border-bottom:1px solid var(--line);text-align:start}.tbl th{color:var(--grey);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(6,18,36,.92);display:none;z-index:50;flex-direction:column}
+.modal.on{display:flex}
+.mhead{display:flex;align-items:center;gap:10px;color:#fff;padding:10px 16px}.mhead .sp{flex:1}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:0 12px 12px;min-height:0}
+.stage img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4);pointer-events:none}
+.wm{position:absolute;inset:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;opacity:.13;color:#fff;font-weight:700;font-size:18px;transform:rotate(-18deg);overflow:hidden}
+.nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+.nav.prev{inset-inline-start:14px}.nav.next{inset-inline-end:14px}
+.foot{text-align:center;color:var(--grey);font-size:12px;padding:20px}
+.lockbox{text-align:center;padding:40px 10px}.lockbox .big{font-size:44px}
+.name{display:flex;gap:8px;align-items:center}.name input{border:0;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;width:180px}
+@media(max-width:900px){.days{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.ring{margin:0 auto}}
+@media(max-width:520px){.days{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar">
+    <a class="btn ghost" href="../al-saeed-platform.html" data-t="back">→ منصة السعيد</a>
+    <span class="sp"></span>
+    <div class="name"><input id="nm" maxlength="60"><button class="btn gold" id="nmSave" data-t="save">حفظ</button></div>
+    <button class="btn ghost" id="langBtn">English</button>
+  </div>
+  <div class="hero">
+    <div>
+      <h1><span data-t="title">باقة PMP المتزامنة</span><small data-t="title2">PMP® Synchronized Track — Live + Recorded</small></h1>
+      <p data-t="intro">بث مباشر يوميًا لأهم المحتوى، ثم تُكمل على المنصة: دروس مسجلة، وفيديوهات، وأسئلة اليوم، وتقرير يومي يوضح ما أنجزته ونقاط ضعفك، حتى تُتم 35 ساعة تعليمية.</p>
+      <div class="chips"><span class="chip" data-t="c1">6 أيام · السبت إلى الخميس</span><span class="chip" data-t="c2">بث مباشر 3 ساعات يوميًا</span><span class="chip" data-t="c3">35 ساعة تعليمية</span><span class="chip" data-t="c4">يُفتح كل يوم في موعده</span></div>
+    </div>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.15)" stroke-width="11" fill="none"/><circle id="ringArc" cx="60" cy="60" r="50" stroke="#F2C14E" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/><text id="ringTxt" x="60" y="58" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">0</text><text x="60" y="78" text-anchor="middle" fill="#C9D7E8" font-size="10" id="ringSub">/ 35 ساعة</text></svg><div class="lbl" data-t="hours">ساعات التعلم المحتسبة</div></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="days" id="days"></div>
+  <div class="grid">
+    <div id="main"></div>
+    <div id="side"></div>
+  </div>
+  <div class="card" id="overall"></div>
+</div>
+<div class="foot" data-t="foot">إعداد وتقديم د. محمد عطية · منصة السعيد — جميع الحقوق محفوظة · يُمنع نسخ المحتوى أو مشاركته</div>
+
+<div class="modal" id="viewer">
+  <div class="mhead"><b id="vTitle"></b><span class="sp"></span><span id="vCount"></span><button class="btn ghost" id="vClose">✕</button></div>
+  <div class="stage"><img id="vImg" alt=""><div class="wm" id="vWm"></div><button class="nav prev" id="vPrev">‹</button><button class="nav next" id="vNext">›</button></div>
+</div>
+
+<script src="data/sync_data.js"></script>
+<script src="data/sync_questions.js"></script>
+<script>
+const CFG=window.SYNC_CFG, DAYS=window.SYNC_DAYS, TASKS=window.SYNC_TASKS||{}, SQ=window.SYNC_Q||{};
+const BANK={1:41,2:56,3:114};
+let LANG=localStorage.getItem('sync_lang')||'ar';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+ back:['→ منصة السعيد','← Al-Saeed Platform'],save:['حفظ','Save'],title:['باقة PMP المتزامنة','PMP Synchronized Track'],title2:['PMP® — بث مباشر + محتوى مسجل','PMP® — Live + Recorded'],
+ intro:['بث مباشر يوميًا لأهم المحتوى، ثم تُكمل على المنصة: دروس مسجلة، وفيديوهات، وأسئلة اليوم، وتقرير يومي يوضح ما أنجزته ونقاط ضعفك، حتى تُتم 35 ساعة تعليمية.','A daily live session covers the essentials; then you continue on the platform with recorded lessons, videos, the day’s questions and a daily report of what you finished and where you are weak, until you complete 35 learning hours.'],
+ c1:['6 أيام · السبت إلى الخميس','6 days · Saturday to Thursday'],c2:['بث مباشر 3 ساعات يوميًا','3-hour live session daily'],c3:['35 ساعة تعليمية','35 learning hours'],c4:['يُفتح كل يوم في موعده','Each day opens on its date'],
+ hours:['ساعات التعلم المحتسبة','Learning hours counted'],of35:['/ 35 ساعة','/ 35 hours'],foot:['إعداد وتقديم د. محمد عطية · منصة السعيد — جميع الحقوق محفوظة · يُمنع نسخ المحتوى أو مشاركته','Prepared and presented by Dr. Mohamed Attia · Al-Saeed Platform — All rights reserved · Do not copy or share'],
+ day:['اليوم','Day'],locked:['يُفتح','Opens'],today:['اليوم','Today'],
+ live:['البث المباشر','Live session'],liveSub:['المحاضرة المباشرة مع د. محمد عطية — بتوقيت مكة المكرمة','Live with Dr. Mohamed Attia — Makkah time'],join:['دخول البث','Join live'],noLink:['يُرسل رابط البث في مجموعة الدورة','The live link is shared in the course group'],attended:['حضرت البث المباشر لهذا اليوم','I attended today’s live session'],
+ files:['ملفات اليوم','Today’s files'],filesSub:['ملفات المحاضرة للمذاكرة — محمية وخاصة بك','Lecture handouts — protected, for you only'],open:['فتح','Open'],
+ rec:['الدروس المسجلة','Recorded lessons'],recSub:['أكمِل ما لم يُعرض في البث: افتح كل درس وتصفح شرائحه حتى النهاية','Complete what the live session didn’t cover: open each lesson and go through all its slides'],slides:['شريحة','slides'],
+ vids:['فيديوهات اليوم','Today’s videos'],vidsSub:['شاهدها بعد البث لإكمال الموضوعات','Watch after the live session to complete the topics'],noVid:['🎬 فيديوهات هذا اليوم ستُضاف هنا قريبًا','🎬 This day’s videos will appear here soon'],
+ prac:['أسئلة اليوم','Today’s questions'],pracSub:['تدرّب بأسئلة بنمط الاختبار مع شرح كل إجابة','Exam-style practice with an explanation for every answer'],quick:['20 سؤالًا سريعًا','Quick 20'],all:['كل أسئلة اليوم','All today’s questions'],q:['سؤال','questions'],
+ rep:['تقرير اليوم','Today’s report'],repSub:['تقدمك في هذا اليوم ونقاط ضعفك','Your progress today and weak points'],
+ s1:['حضور البث المباشر','Attend the live session'],s2:['إكمال الدروس المسجلة','Finish recorded lessons'],s3:['حل أسئلة اليوم (70% فأكثر)','Practice questions (70%+)'],
+ best:['أفضل نتيجة','Best score'],tries:['المحاولات','Attempts'],recPct:['الدروس المسجلة','Recorded lessons'],hoursDay:['ساعات اليوم','Hours today'],
+ weak:['نقاط تحتاج مراجعة','Needs review'],noWeak:['لا نقاط ضعف مسجلة بعد — حل أسئلة اليوم ليظهر تحليلك','No weak points yet — answer today’s questions to see your analysis'],allGood:['ممتاز! لا توجد مهام أقل من 70% في آخر محاولة','Excellent! No task below 70% in your last attempt'],
+ dayDone:['✅ أنهيت هذا اليوم','✅ Day completed'],dayLeft:['متبقٍ','Remaining'],
+ overall:['التقرير العام للدورة','Overall course report'],overallSub:['ملخص تقدمك في الأيام الستة','Your progress across the six days'],
+ colDay:['اليوم','Day'],colLive:['البث','Live'],colRec:['المسجل','Recorded'],colQ:['أفضل نتيجة','Best score'],colH:['الساعات','Hours'],colSt:['الحالة','Status'],
+ lockedT:['هذا اليوم لم يُفتح بعد','This day is not open yet'],lockedX:['يُفتح تلقائيًا في','Opens automatically on'],
+ namePh:['اكتب اسمك','Your name'],saved:['تم الحفظ','Saved'],
+ hint:['الساعات تقديرية: البث 3 ساعات، وكل شريحة مسجلة دقيقتان ونصف، وكل سؤال دقيقة ونصف.','Hours are estimates: live = 3 h, each recorded slide = 2.5 min, each question = 1.5 min.']
+};
+const tr=k=>(T[k]||[k,k])[LANG==='ar'?0:1];
+const L=(a,e)=>LANG==='ar'?(a||e):(e||a);
+const DAYNAMES={ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+const T0=Date.parse(CFG.start+'T00:00:00+03:00');
+function preview(){try{return localStorage.getItem('sync_preview')==='1';}catch(e){return false;}}
+(function(){const p=new URLSearchParams(location.search).get('preview');if(p==='attia2026')localStorage.setItem('sync_preview','1');if(p==='off')localStorage.removeItem('sync_preview');})();
+const dayDate=d=>new Date(T0+(d-1)*864e5);
+const isOpen=d=>preview()||Date.now()>=T0+(d-1)*864e5;
+function fmtDate(dt){const o={timeZone:'Asia/Riyadh',day:'numeric',month:'short'};const wd=DAYNAMES[LANG][new Date(dt.getTime()+3*3600e3).getUTCDay()];return wd+' '+dt.toLocaleDateString(LANG==='ar'?'ar-SA-u-ca-gregory':'en-GB',o);}
+const todayIdx=()=>Math.min(6,Math.max(1,Math.floor((Date.now()-T0)/864e5)+1));
+// ---------- state
+const ST=JSON.parse(localStorage.getItem('sync_state')||'{}');ST.live=ST.live||{};ST.seen=ST.seen||{};
+const saveST=()=>localStorage.setItem('sync_state',JSON.stringify(ST));
+const results=()=>{try{return JSON.parse(localStorage.getItem('saeed_sync_results')||'[]');}catch(e){return[];}};
+function dayStats(D){
+  const d=D.d,slides=D.lessons.reduce((a,l)=>a+l.imgs.length,0);
+  const seen=D.lessons.reduce((a,l)=>a+l.imgs.filter(i=>ST.seen[i]).length,0);
+  const rs=results().filter(r=>r.day===d);
+  const best=rs.length?Math.max(...rs.map(r=>r.pct)):null;
+  const answered=Math.min(rs.reduce((a,r)=>a+r.total,0),(SQ[d]||[]).length+(BANK[d]||0));
+  const live=!!ST.live[d];
+  const hrs=(live?3:0)+seen*2.5/60+answered*1.5/60;
+  const recPct=slides?Math.round(seen/slides*100):100;
+  const done=live&&recPct>=100&&best!==null&&best>=70;
+  const parts=[live?1:0,recPct/100,best===null?0:Math.min(1,best/70)];
+  return{slides,seen,recPct,best,tries:rs.length,last:rs[0]||null,live,hrs,done,prog:Math.round(parts.reduce((a,b)=>a+b,0)/3*100)};
+}
+let SEL=todayIdx();
+function render(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
+  $('langBtn').textContent=LANG==='ar'?'English':'العربية';$('nm').placeholder=tr('namePh');$('nm').value=localStorage.getItem('saeed_name')||'';
+  $('ringSub').textContent=tr('of35');
+  // days
+  $('days').innerHTML=DAYS.map(D=>{const s=dayStats(D),o=isOpen(D.d);
+    return `<div class="day ${D.d===SEL?'sel':''} ${o?'':'lock'}" data-d="${D.d}"><span class="st">${o?(s.done?'✅':(D.d===todayIdx()?'🔴':'')):'🔒'}</span>
+      <div class="n">${tr('day')} ${D.d} · ${esc(fmtDate(dayDate(D.d)))}</div><div class="t">${D.lecs.map(l=>esc(L(l.a,l.e))).join(' + ')}</div>
+      <div class="pg"><i style="width:${o?s.prog:0}%"></i></div></div>`;}).join('');
+  document.querySelectorAll('.day').forEach(el=>el.onclick=()=>{const d=+el.dataset.d;if(!isOpen(d))return;SEL=d;render();});
+  const D=DAYS[SEL-1];
+  if(!isOpen(SEL)){$('main').innerHTML=`<div class="card lockbox"><div class="big">🔒</div><h3 style="justify-content:center">${tr('lockedT')}</h3><p class="sub">${tr('lockedX')} ${esc(fmtDate(dayDate(SEL)))}</p></div>`;$('side').innerHTML='';}
+  else{renderDay(D);}
+  renderOverall();
+}
+function renderDay(D){
+  const d=D.d,s=dayStats(D),qn=(SQ[d]||[]).length+(BANK[d]||0),link=CFG.live.link;
+  const vids=(CFG.videos[d]||[]);
+  let h=`<div class="card live"><h3>📡 ${tr('live')} <small style="color:#F2C14E">${tr('day')} ${d} · ${esc(fmtDate(dayDate(d)))} · ${esc(CFG.live.from)} – ${esc(CFG.live.to)}</small></h3>
+   <div class="sub">${tr('liveSub')}</div><div class="row">${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">▶ ${tr('join')}</a>`:`<span class="chip">${tr('noLink')}</span>`}
+   <label class="chk"><input type="checkbox" id="liveChk" ${s.live?'checked':''}> ${tr('attended')}</label></div></div>`;
+  h+=`<div class="card"><h3>🎬 ${tr('vids')}</h3><div class="sub">${tr('vidsSub')}</div>${vids.length?vids.map(v=>`<div class="vid">${embed(v.url)}</div><b>${esc(L(v.a,v.e))}</b>`).join(''):`<div class="empty">${tr('noVid')}</div>`}</div>`;
+  h+=`<div class="card"><h3>📚 ${tr('rec')} <small>${s.seen}/${s.slides} ${tr('slides')}</small></h3><div class="sub">${tr('recSub')}</div><div class="list">`+
+    D.lessons.map((l,i)=>{const sn=l.imgs.filter(x=>ST.seen[x]).length,dn=sn===l.imgs.length;
+      return `<div class="item ${dn?'done':''}" data-l="${i}"><div class="ic">${dn?'✅':'▶'}</div><div class="tx"><b>${esc(L(l.a,l.e))}</b><span><span class="tag">${tr('day')} ${d} · L${l.lec}</span> ${l.imgs.length} ${tr('slides')}</span></div><div class="pc">${Math.round(sn/l.imgs.length*100)}%</div></div>`;}).join('')+`</div></div>`;
+  $('main').innerHTML=h;
+  $('liveChk').onchange=e=>{ST.live[d]=e.target.checked;saveST();render();};
+  document.querySelectorAll('#main .item').forEach(el=>el.onclick=()=>openLesson(D,+el.dataset.l));
+  // side
+  let w='';
+  if(s.last){const weak=Object.entries(s.last.tasks||{}).map(([k,[t,r]])=>({k,t,r,p:Math.round(r/t*100)})).filter(x=>x.p<70).sort((a,b)=>a.p-b.p);
+    w=weak.length?`<div class="weak">${weak.map(x=>`<div class="wk"><span>${esc(taskName(x.k))}</span><b>${x.p}% · ${x.r}/${x.t}</b></div>`).join('')}</div>`:`<div class="empty" style="color:var(--grn)">${tr('allGood')}</div>`;}
+  else w=`<div class="empty">${tr('noWeak')}</div>`;
+  $('side').innerHTML=`<div class="card"><h3>📝 ${tr('prac')}</h3><div class="sub">${tr('pracSub')}</div><div class="row">
+     <a class="btn blue" href="exam.html?day=${d}&n=20">⚡ ${tr('quick')}</a><a class="btn line" href="exam.html?day=${d}">📋 ${tr('all')} (${qn})</a></div></div>
+   <div class="card"><h3>📊 ${tr('rep')} ${s.done?`<small class="ok">${tr('dayDone')}</small>`:''}</h3><div class="sub">${tr('repSub')}</div>
+     <div class="kpi"><div class="k"><b>${s.best===null?'—':s.best+'%'}</b><span>${tr('best')}</span></div><div class="k"><b>${s.tries}</b><span>${tr('tries')}</span></div>
+     <div class="k"><b>${s.recPct}%</b><span>${tr('recPct')}</span></div><div class="k"><b>${s.hrs.toFixed(1)}</b><span>${tr('hoursDay')}</span></div></div>
+     <ul class="steps" style="margin-top:10px"><li><span class="${s.live?'ok':'no'}">●</span>${tr('s1')}</li><li><span class="${s.recPct>=100?'ok':'no'}">●</span>${tr('s2')} (${s.recPct}%)</li><li><span class="${s.best!==null&&s.best>=70?'ok':'no'}">●</span>${tr('s3')}</li></ul>
+     <h4 style="margin:12px 0 0;font-size:14px">⚠️ ${tr('weak')}</h4>${w}</div>
+   <div class="card"><h3>📎 ${tr('files')}</h3><div class="sub">${tr('filesSub')}</div><div class="list">${D.files.map(f=>`<a class="item" href="${esc(f.f)}" target="_blank" rel="noopener"><div class="ic">📄</div><div class="tx"><b>${esc(L(f.a,f.e))}</b><span>PDF · ${f.mb} MB</span></div><div class="pc">${tr('open')}</div></a>`).join('')}</div></div>`;
+}
+function taskName(k){const n=TASKS[k];if(n)return (LANG==='ar'?'المهمة ':'Task ')+k+' — '+L(n[0],n[1]);const dm={P:['مجال الأشخاص','People'],W:['مجال العمليات','Process'],B:['مجال بيئة الأعمال','Business environment']}[k];return dm?L(dm[0],dm[1]):k;}
+function renderOverall(){
+  let tot=0;const rows=DAYS.map(D=>{const s=dayStats(D),o=isOpen(D.d);tot+=o?s.hrs:0;
+    return `<tr><td><b>${tr('day')} ${D.d}</b> · ${D.lecs.map(l=>esc(L(l.a,l.e))).join(' + ')}</td><td>${o?(s.live?'✅':'—'):'🔒'}</td><td>${o?s.recPct+'%':'—'}</td><td>${o&&s.best!==null?s.best+'%':'—'}</td><td>${o?s.hrs.toFixed(1):'—'}</td><td>${!o?'🔒':(s.done?'<span class="ok">✅</span>':tr('dayLeft'))}</td></tr>`;}).join('');
+  const H=Math.min(tot,CFG.hours_target);
+  $('ringTxt').textContent=tot.toFixed(1);$('ringArc').setAttribute('stroke-dashoffset',314-314*H/CFG.hours_target);
+  $('overall').innerHTML=`<h3>🏁 ${tr('overall')}</h3><div class="sub">${tr('overallSub')}</div><div style="overflow:auto"><table class="tbl"><tr><th>${tr('colDay')}</th><th>${tr('colLive')}</th><th>${tr('colRec')}</th><th>${tr('colQ')}</th><th>${tr('colH')}</th><th>${tr('colSt')}</th></tr>${rows}</table></div><div class="sub" style="margin-top:8px">${tr('hint')}</div>`;
+}
+function embed(u){let m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);if(m)return `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
+  m=u.match(/vimeo\.com\/(\d+)/);if(m)return `<iframe src="https://player.vimeo.com/video/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
+  if(/\.(mp4|webm)(\?|$)/i.test(u))return `<video controls controlsList="nodownload" src="${esc(u)}"></video>`;return `<iframe src="${esc(u)}" allowfullscreen loading="lazy"></iframe>`;}
+// ---------- viewer
+let VL=null,VI=0;
+function openLesson(D,i){VL=D.lessons[i];VI=0;$('vTitle').textContent=L(VL.a,VL.e);const nm=localStorage.getItem('saeed_name')||'Al-Saeed';
+  $('vWm').innerHTML=Array(24).fill('<span>'+esc(nm)+' · '+new Date().toLocaleDateString('en-GB')+'</span>').join('');$('viewer').classList.add('on');show();}
+function show(){const f=VL.imgs[VI];$('vImg').src='rec/'+f;$('vCount').textContent=(VI+1)+' / '+VL.imgs.length;ST.seen[f]=1;saveST();}
+$('vPrev').onclick=()=>{if(VI>0){VI--;show();}};$('vNext').onclick=()=>{if(VI<VL.imgs.length-1){VI++;show();}};
+$('vClose').onclick=()=>{$('viewer').classList.remove('on');render();};
+document.addEventListener('keydown',e=>{if(!$('viewer').classList.contains('on'))return;if(e.key==='Escape')$('vClose').click();
+  if(e.key==='ArrowLeft')(LANG==='ar'?$('vNext'):$('vPrev')).click();if(e.key==='ArrowRight')(LANG==='ar'?$('vPrev'):$('vNext')).click();});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p','c','u'].includes(e.key.toLowerCase()))e.preventDefault();});
+$('langBtn').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('sync_lang',LANG);render();};
+$('nmSave').onclick=()=>{const v=$('nm').value.trim();if(v){localStorage.setItem('saeed_name',v);$('nmSave').textContent=tr('saved');setTimeout(()=>$('nmSave').textContent=tr('save'),1400);}};
+render();
+</script>
+</body>
+</html>

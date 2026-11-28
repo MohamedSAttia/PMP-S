@@ -353,6 +353,7 @@ const T = {
   navLearn:     ['المسارات', 'Learning'],
   navHome:      ['الرئيسة', 'Home'],
   navContent:   ['المحتوى التدريبي', 'Training content'],
+  navSync:      ['باقة PMP المتزامنة', 'PMP Synchronized'],
   navFiles:     ['الملفات', 'Files'],
   navLib:       ['المكتبة الرقمية', 'Digital library'],
   navCards:     ['البطاقات الذكية', 'Smart cards'],
@@ -838,7 +839,7 @@ function renderAuth() {
 
 /* ---------- shell ------------------------------------------------------- */
 const NAVS = [
-  ['home', 'navHome', IC.home], ['content', 'navContent', IC.book], ['files', 'navFiles', IC.file],
+  ['home', 'navHome', IC.home], ['sync', 'navSync', IC.exam], ['content', 'navContent', IC.book], ['files', 'navFiles', IC.file],
   ['library', 'navLib', IC.lib], ['cards', 'navCards', IC.card], ['exams', 'navExams', IC.exam],
   ['tools', 'navTools', IC.tool]
 ];
@@ -2138,6 +2139,7 @@ function adminData(el) {
 }
 
 </script>
+<script>ROUTES.sync = () => { location.href = 'sync/index.html'; };</script>
 <script>document.addEventListener('DOMContentLoaded', boot);</script>
 </body>
 </html>
